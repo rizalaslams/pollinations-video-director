@@ -11,6 +11,7 @@
   --green: #2c6e49;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
   --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
   --radius: 3px;
 }
 * { box-sizing: border-box; }
@@ -86,7 +87,7 @@ main { width: 100%; max-width: 780px; display: flex; flex-direction: column; gap
 .controls { display: flex; gap: 14px; align-items: end; flex-wrap: wrap; margin-top: 12px; }
 .controls select {
   font-family: var(--mono);
-  font-size: 0.85rem;
+  font-size: 1rem;
   color: var(--ink);
   background: var(--card);
   border: 1px solid var(--line-strong);
@@ -212,6 +213,11 @@ footer {
   flex-wrap: wrap;
 }
 footer a { color: var(--ink-2); }
+
+@media (max-width: 560px) {
+  .scenes li { grid-template-columns: 1fr; }
+  .scenes img { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

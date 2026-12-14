@@ -214,9 +214,8 @@ export async function direct(prompt, opts = {}) {
         log("assembly");
         final = await assemble(dir, board.scenes.length, "veo", narrate);
     } else {
-        log("voiceover");
+        log("voiceover", narrate ? "" : "skipped");
         if (narrate) await narration(board, key, dir);
-        log("assembly", "ken burns");
         final = await assemble(dir, board.scenes.length, "kenburns", narrate);
     }
     log("done", final);

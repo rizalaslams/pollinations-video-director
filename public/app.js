@@ -41,8 +41,7 @@ function resetSteps() {
 }
 
 function onStep(text) {
-    logLine.textContent = text;
-    live.textContent = text;
+    if (live.textContent !== text) live.textContent = text;
     const lower = text.toLowerCase();
     for (const key of STEP_KEYS) {
         if (lower.startsWith(key)) {
@@ -51,7 +50,12 @@ function onStep(text) {
         }
     }
     if (lower.startsWith("voiceover")) setStep("stills", "done");
-    if (lower.startsWith("still frames")) setStep("storyboard", "done");
+    // The stills line covers both render phases that run before assembly:
+    // free still frames and the (optional, slow) paid video clips.
+    if (lower.startsWith("still frames") || lower.startsWith("video clips")) {
+        setStep("storyboard", "done");
+        setStep("stills", "active");
+    }
     if (lower.startsWith("assembly")) setStep("stills", "done", "ready");
     if (lower.startsWith("done")) STEP_KEYS.forEach((k) => setStep(k, "done"));
 }

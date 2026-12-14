@@ -62,7 +62,7 @@ is the desk the ticket lies on. No other hues.
 Focus-visible 2px red ring, caret red, disabled 50% opacity, `aria-live`
 announcements of steps and errors, labelled controls, empty-prompt submit
 answered by a server-validated message, `prefers-reduced-motion` kills the
-stamp and spinner. Contrast: ink 15:1, secondary 7:1, red on paper 5.3:1,
+stamp and spinner. Contrast: ink 15.9:1, secondary 6.4:1, red on paper 5.2:1,
 white on red 4.6:1.
 
 ## Browser parts (themed)
