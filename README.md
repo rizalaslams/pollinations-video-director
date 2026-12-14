@@ -38,11 +38,16 @@ ticket fills in while the lab works.
 ## Run it
 
 ```bash
-export POLLINATIONS_API_KEY=$(polli auth token)   # or paste your key
 node serve.mjs            # → http://localhost:8787
 ```
 
-Or without the UI:
+Sign in inside the UI with the `<polli-connect>` widget (Connect, top right) —
+every film bills the signed-in visitor's own Pollinations balance, and the key
+never leaves the machine except to `gen.pollinations.ai`. The lab can also run
+without sign-in on a server-side key (`POLLINATIONS_API_KEY` env, or
+`~/.pollinations/credentials.json` from `polli auth login`).
+
+From the terminal, without the UI:
 
 ```bash
 node director.mjs make "a paper boat sailing through a neon-lit rainy city" \
@@ -50,8 +55,7 @@ node director.mjs make "a paper boat sailing through a neon-lit rainy city" \
 ```
 
 Flags: `--scenes 1..6`, `--mode kenburns|veo`, `--no-narrate`, `--key sk_…`,
-`--out dir`. The key stays on your machine; requests go to
-`gen.pollinations.ai` and bill the caller's own Pollinations balance.
+`--out dir`.
 
 ## Screens
 

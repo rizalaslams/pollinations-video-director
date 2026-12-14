@@ -9,7 +9,12 @@ const form = $("run-form"), promptEl = $("prompt"), scenesEl = $("scenes"),
     boardEl = $("board"), boardTitle = $("boardTitle"), logline = $("logline"),
     sceneList = $("sceneList"), resultEl = $("result"), player = $("player"),
     readyStamp = $("readyStamp"), printMeta = $("printMeta"),
-    download = $("download"), jobNo = $("jobNo"), live = $("live");
+    download = $("download"), jobNo = $("jobNo"), live = $("live"),
+    connect = document.querySelector("polli-connect");
+
+// Visitors sign in with the polli-connect widget: their own balance bills
+// every film. Without sign-in the lab falls back to the server-side key.
+const getKey = () => (typeof connect?.apiKey === "string" && connect.apiKey.startsWith("sk_") ? connect.apiKey : null);
 
 const STEP_KEYS = ["storyboard", "stills", "voiceover", "assembly"];
 const stepEls = Object.fromEntries(
@@ -152,6 +157,7 @@ form.addEventListener("submit", async (e) => {
                 scenes: Number(scenesEl.value),
                 mode: modeEl.value,
                 narrate: narrateEl.checked,
+                key: getKey() ?? undefined,
             }),
         });
         if (!res.ok) {

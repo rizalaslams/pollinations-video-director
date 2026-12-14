@@ -64,11 +64,18 @@ const server = createServer(async (req, res) => {
                 res.end(JSON.stringify({ error: "Give the director a prompt." }));
                 return;
             }
+            // A signed-in visitor bills their own balance for this run only;
+            // the key is never stored or logged. Without sign-in the lab
+            // falls back to its server-side key.
+            const visitorKey =
+                typeof input.key === "string" && input.key.startsWith("sk_")
+                    ? input.key
+                    : null;
             const opts = {
                 scenes: Math.min(Math.max(Number(input.scenes ?? 3), 1), 6),
                 mode: input.mode === "veo" ? "veo" : "kenburns",
                 narrate: input.narrate !== false,
-                key: keyOf(process.env.POLLINATIONS_API_KEY) ?? keyFromFile(),
+                key: visitorKey ?? keyOf(process.env.POLLINATIONS_API_KEY) ?? keyFromFile(),
                 outDir: path.join(root, "out", Date.now().toString(36)),
                 onStep: (step) => emit({ log: step, error: null }),
                 onBoard: (b) => emit({ board: b, job: path.basename(opts.outDir) }),
