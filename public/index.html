@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Director — a Pollinations lab job</title>
+<meta name="description" content="Hand a prompt to the film lab: storyboard, scenes, voiceover, and a finished video assembled by ffmpeg. Powered by Pollinations.">
+<meta name="theme-color" content="#e9eef3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c23a2b' stroke-width='2'%3E%3Crect x='3' y='6' width='18' height='13' rx='2'/%3E%3Ccircle cx='8' cy='4' r='1.6'/%3E%3Ccircle cx='12' cy='4' r='1.6'/%3E%3Ccircle cx='16' cy='4' r='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<span id="live" class="sr-only" role="status" aria-live="polite"></span>
+
+<header>
+  <div class="brand">
+    <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="8" cy="4" r="1.6"/><circle cx="12" cy="4" r="1.6"/><circle cx="16" cy="4" r="1.6"/><path d="M10 11l5 3-5 3Z"/></svg></span>
+    <h1>Video Director<small>the film lab for one-line prompts</small></h1>
+  </div>
+  <span class="job-no" id="jobNo">JOB —</span>
+</header>
+
+<main>
+  <form id="run-form" class="run" aria-label="Hand a prompt to the lab">
+    <label for="prompt">Your prompt</label>
+    <textarea id="prompt" rows="2" maxlength="400" placeholder="a paper boat sailing through a neon-lit rainy city, hopeful ending"></textarea>
+    <div class="controls">
+      <label>Scenes
+        <select id="scenes">
+          <option>1</option><option>2</option><option selected>3</option>
+          <option>4</option><option>5</option><option>6</option>
+        </select>
+      </label>
+      <label>Process
+        <select id="mode">
+          <option value="kenburns" selected>Ken Burns — free stills + voiceover</option>
+          <option value="veo">Veo clips — video model, paid</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="narrate" checked> Voiceover</label>
+      <button class="primary" id="runBtn" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 11l5 3-5 3Z"/><rect x="3" y="6" width="18" height="13" rx="2"/></svg>
+        <span id="runLabel">Send to the lab</span>
+      </button>
+    </div>
+    <p class="error" id="err" hidden></p>
+  </form>
+
+  <section class="steps-wrap" id="stepsWrap" hidden>
+    <h2>Lab job</h2>
+    <ol class="steps" id="steps">
+      <li data-step="storyboard"><span class="idx">01</span><span class="name">Storyboard</span><span class="st" aria-live="off">—</span></li>
+      <li data-step="stills"><span class="idx">02</span><span class="name">Still frames</span><span class="st">—</span></li>
+      <li data-step="voiceover"><span class="idx">03</span><span class="name">Voiceover</span><span class="st">—</span></li>
+      <li data-step="assembly"><span class="idx">04</span><span class="name">Assembly</span><span class="st">—</span></li>
+    </ol>
+    <p class="log" id="logLine"></p>
+  </section>
+
+  <section class="board" id="board" hidden>
+    <h2 id="boardTitle"></h2>
+    <p class="logline" id="logline"></p>
+    <ol class="scenes" id="sceneList"></ol>
+  </section>
+
+  <section class="result" id="result" hidden>
+    <div class="ready" id="readyStamp" hidden>Ready<br>for pickup</div>
+    <h2>The print</h2>
+    <video id="player" controls playsinline></video>
+    <p class="meta" id="printMeta"></p>
+    <a class="ghost" id="download" download="final.mp4">Download the print</a>
+  </section>
+</main>
+
+<footer>
+  <a href="https://pollinations.ai/?ref=badge"><img src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg" alt="Made with pollinations.ai" height="20"></a>
+  <span>storyboard <b>gpt-5.4-nano</b> · frames <b>flux</b> · voice <b>tts-1</b> · clips <b>veo</b> · assembled locally with ffmpeg</span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "pollinations-video-director",
+  "version": "1.0.0",
+  "description": "A Pollinations agent that turns a prompt into a finished video: storyboard, scenes, clips, narration.",
+  "type": "module",
+  "scripts": {
+    "make": "node director.mjs make",
+    "start": "node serve.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}
