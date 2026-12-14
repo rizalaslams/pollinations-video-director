@@ -23,6 +23,16 @@ const TEXT_MODEL = "openai/gpt-5.4-nano"; // paid_only: false
 const SCENE_SECONDS = 6;
 const WIDTH = 1280;
 const HEIGHT = 720;
+// A stalled upstream must never wedge the lab: every gen call gets a hard
+// deadline (video generation is the slow one, hence the long leash). Built
+// per call — AbortSignal.timeout starts counting at creation.
+const genTimeout = (ms) => AbortSignal.timeout(ms);
+const FETCH_TIMEOUTS = {
+    text: () => genTimeout(60_000),
+    image: () => genTimeout(120_000),
+    audio: () => genTimeout(60_000),
+    video: () => genTimeout(600_000),
+};
 
 export function keyOf(explicit) {
     return explicit ?? process.env.POLLINATIONS_API_KEY ?? null;
@@ -42,6 +52,7 @@ export async function storyboard(prompt, scenes, key) {
     const res = await fetch(`${GEN}/v1/chat/completions`, {
         method: "POST",
         headers: { "Content-Type": "application/json", ...auth(key) },
+        signal: FETCH_TIMEOUTS.text(),
         body: JSON.stringify({
             model: TEXT_MODEL,
             messages: [
@@ -61,9 +72,18 @@ export async function storyboard(prompt, scenes, key) {
     return board;
 }
 
-async function download(url, key, file) {
-    const res = await fetch(url, { headers: auth(key) });
-    if (!res.ok) throw new Error(`${res.status} on ${url.slice(0, 90)}`);
+async function download(url, key, file, signal) {
+    const res = await fetch(url, { headers: auth(key), signal });
+    if (!res.ok) {
+        // Surface the server's own message when it has one (e.g. the paid
+        // balance 402 with its top-up link) instead of a bare status code.
+        let detail = "";
+        try {
+            const j = await res.json();
+            detail = j?.error?.message ?? "";
+        } catch {}
+        throw new Error(`${res.status}${detail ? ` — ${detail}` : ` on ${url.slice(0, 90)}`}`);
+    }
     const buf = Buffer.from(await res.arrayBuffer());
     await writeFile(file, buf);
     return file;
@@ -77,6 +97,7 @@ export function sceneImage(board, key, dir) {
                 `${GEN}/image/${encodeURIComponent(s.imagePrompt)}?model=${IMAGE_MODEL}&width=${WIDTH}&height=${HEIGHT}&nologo=true&seed=${11 + i}`,
                 key,
                 path.join(dir, `scene-${i + 1}.jpg`),
+                FETCH_TIMEOUTS.image(),
             ),
         ),
     );
@@ -90,6 +111,7 @@ export function sceneClips(board, key, dir) {
                 `${GEN}/video/${encodeURIComponent(s.videoPrompt)}?model=${VIDEO_MODEL}&width=${WIDTH}&height=${HEIGHT}&seed=${23 + i}`,
                 key,
                 path.join(dir, `clip-${i + 1}.mp4`),
+                FETCH_TIMEOUTS.video(),
             ),
         ),
     );
@@ -103,6 +125,7 @@ export function narration(board, key, dir) {
                 `${GEN}/audio/${encodeURIComponent(s.narration)}?model=${TTS_MODEL}&voice=${TTS_VOICE}`,
                 key,
                 path.join(dir, `voice-${i + 1}.mp3`),
+                FETCH_TIMEOUTS.audio(),
             ),
         ),
     );

@@ -24,6 +24,7 @@ const stepEls = Object.fromEntries(
 let busy = false;
 let shownJob = null;
 let shownBoard = false;
+let jobStarted = false; // true once the lab accepted a run (202 or rehydrated)
 
 function setStep(key, state, note = "") {
     const li = stepEls[key];
@@ -69,8 +70,13 @@ function showError(msg) {
     errEl.hidden = false;
     errEl.textContent = msg;
     live.textContent = msg;
-    stepsWrap.hidden = true;
-    boardEl.hidden = true;
+    // An empty-prompt refusal happens before the job exists: clear the
+    // ticket. A mid-run failure keeps it — the steps tell the user how far
+    // the lab got.
+    if (!jobStarted) {
+        stepsWrap.hidden = true;
+        boardEl.hidden = true;
+    }
     busy = false;
     runBtn.disabled = false;
     runLabel.textContent = "Send to the lab";
@@ -97,6 +103,7 @@ function renderBoard(board, job = "") {
 function renderState(s) {
     if (s.busy && !busy) {
         busy = true;
+        jobStarted = true;
         runBtn.disabled = true;
         runLabel.textContent = "In the lab…";
         errEl.hidden = true;
@@ -131,12 +138,19 @@ function renderState(s) {
     }
 }
 
+// Instant ack: the label moves before the async submit round-trip.
+runBtn.addEventListener("click", () => {
+    if (!busy) runLabel.textContent = "Sending…";
+});
+
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (busy) return;
     errEl.hidden = true;
     const prompt = promptEl.value.trim();
+    runLabel.textContent = "Sending…";
     busy = true;
+    jobStarted = false;
     runBtn.disabled = true;
     runLabel.textContent = "In the lab…";
     jobNo.textContent = `JOB ${new Date().toISOString().slice(11, 19).replace(/:/g, "")}`;
@@ -144,6 +158,8 @@ form.addEventListener("submit", async (e) => {
     boardEl.hidden = true;
     resultEl.hidden = true;
     readyStamp.hidden = true;
+    shownBoard = false;
+    shownJob = null;
     resetSteps();
     setStep("storyboard", "active");
     live.textContent = "Sending the prompt to the lab.";
@@ -163,7 +179,9 @@ form.addEventListener("submit", async (e) => {
         if (!res.ok) {
             const data = await res.json().catch(() => ({}));
             showError(data.error ?? `Lab refused the job (${res.status}).`);
+            return;
         }
+        jobStarted = true;
     } catch {
         showError("Could not reach the lab server. Is `node serve.mjs` running?");
     }

@@ -58,13 +58,7 @@ h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.01em; margin: 0; li
 h1 small { display: block; font-family: var(--mono); font-size: 0.8rem; font-weight: 400; color: var(--ink-2); max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .job-no { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-2); white-space: nowrap; }
 .hright { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
-.connect-chip {
-  background: var(--card);
-  color: var(--ink);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  padding: 3px 6px;
-}
+.connect-chip { padding: 0; }
 polli-connect { font-size: 12px; }
 
 main { width: 100%; max-width: 780px; display: flex; flex-direction: column; gap: 16px; }
