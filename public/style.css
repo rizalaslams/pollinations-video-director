@@ -1,5 +1,10 @@
 :root {
   color-scheme: light;
+  /* Theme the polli-connect widget to the ticket palette: its stylesheet
+     derives the whole widget palette from this hue (default 85, warm cream). */
+  --polli-hue: 218;
+  --polli-color-text-strong: var(--ink, #1c2126);
+  --polli-font-body: var(--sans);
   --stock: #e9eef3;       /* pale blue lab-ticket stock */
   --card: #fdfdfb;
   --ink: #1c2126;
@@ -38,9 +43,10 @@ header {
   width: 100%;
   max-width: 780px;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 14px;
   padding: 18px 0 14px;
   border-bottom: 2px solid var(--ink);
   margin-bottom: 16px;
@@ -48,10 +54,10 @@ header {
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .brand .mark { width: 30px; height: 30px; flex: none; display: grid; place-items: center; }
 .brand .mark svg { width: 26px; height: 26px; }
-h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.01em; margin: 0; line-height: 1.1; }
-h1 small { display: block; font-family: var(--mono); font-size: 0.72rem; font-weight: 400; color: var(--ink-2); }
-.job-no { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); white-space: nowrap; }
-.hright { display: flex; align-items: center; gap: 10px; }
+h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.01em; margin: 0; line-height: 1.1; white-space: nowrap; }
+h1 small { display: block; font-family: var(--mono); font-size: 0.8rem; font-weight: 400; color: var(--ink-2); max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.job-no { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-2); white-space: nowrap; }
+.hright { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 .connect-chip {
   background: var(--card);
   color: var(--ink);
@@ -94,6 +100,7 @@ main { width: 100%; max-width: 780px; display: flex; flex-direction: column; gap
 }
 #prompt:focus-visible { outline: 2px solid var(--red-deep); outline-offset: 1px; }
 .controls { display: flex; gap: 14px; align-items: end; flex-wrap: wrap; margin-top: 12px; }
+.controls > * { min-width: 0; }
 .controls select {
   font-family: var(--mono);
   font-size: 1rem;
@@ -103,6 +110,7 @@ main { width: 100%; max-width: 780px; display: flex; flex-direction: column; gap
   border-radius: var(--radius);
   padding: 8px 8px;
   min-height: 40px;
+  max-width: 100%;
 }
 .controls .check { display: flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; font-family: var(--sans); font-size: 0.9rem; color: var(--ink); margin-bottom: 10px; }
 .controls .check input { accent-color: var(--red-deep); width: 16px; height: 16px; }
@@ -167,9 +175,17 @@ h2 { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; letter-spac
   border-top: 1px dotted var(--line-strong);
 }
 .scenes img { width: 108px; height: 61px; object-fit: cover; border: 1px solid var(--line-strong); border-radius: var(--radius); display: block; }
-.scenes .no { font-family: var(--mono); font-size: 0.7rem; color: var(--ink-2); letter-spacing: 0.08em; }
+.scenes .no { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); letter-spacing: 0.08em; }
 .scenes .narr { font-family: var(--serif, Georgia, serif); font-style: italic; font-size: 0.95rem; margin: 2px 0; }
-.scenes .vp { font-family: var(--mono); font-size: 0.74rem; color: var(--ink-2); }
+.scenes .vp {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 
 .result { position: relative; }
 .ready {
@@ -188,11 +204,11 @@ h2 { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; letter-spac
   border-radius: var(--radius);
   padding: 8px 12px;
   transform: rotate(-7deg);
-  animation: thunk 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  animation: thunk 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes thunk { from { opacity: 0; transform: rotate(-2deg) scale(1.6); } to { opacity: 1; transform: rotate(-7deg) scale(1); } }
 #player { width: 100%; aspect-ratio: 16 / 9; background: #0e1216; border-radius: var(--radius); display: block; }
-.meta { font-family: var(--mono); font-size: 0.76rem; color: var(--ink-2); margin: 8px 0 10px; }
+.meta { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-2); margin: 8px 0 10px; }
 .ghost {
   font-family: var(--mono);
   font-size: 0.82rem;
@@ -217,7 +233,7 @@ footer {
   gap: 12px;
   align-items: center;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--ink-2);
   flex-wrap: wrap;
 }

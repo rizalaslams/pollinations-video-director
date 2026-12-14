@@ -86,7 +86,7 @@ function renderBoard(board, job = "") {
         <div>
           <span class="no">SCENE ${String(s.n ?? i + 1).padStart(2, "0")}</span>
           <p class="narr">${String(s.narration ?? "").replace(/[<>&]/g, "")}</p>
-          <span class="vp">${String(s.videoPrompt ?? "").slice(0, 90).replace(/[<>&]/g, "")}</span>
+          <span class="vp">${String(s.videoPrompt ?? "").replace(/[<>&]/g, "")}</span>
         </div>
       </li>`,
         )
